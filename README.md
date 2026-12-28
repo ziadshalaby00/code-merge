@@ -2,7 +2,7 @@
 
 > Select files, folders, or code snippets and merge them into a single
 > live markdown preview — with a project tree, per-file headers, item
-> counts, and configurable ignore rules. Perfect for feeding context to
+> counts, a token estimate, and configurable ignore rules. Perfect for feeding context to
 > LLMs (ChatGPT, Claude, Copilot) or sharing code snapshots with your team.
 
 [![GitHub](https://img.shields.io/badge/GitHub-ziadshalaby00-181717?logo=github)](https://github.com/ziadshalaby00/code-merge)
@@ -46,6 +46,9 @@
   output grows past `code-merge.maxPreviewSizeChars` while you're
   editing, so a runaway edit can't freeze the editor. Reopen it
   manually, or use **Copy Merged Content**.
+- **🔢 Token counter** — the status bar shows roughly how many tokens the
+  merged output will cost when you send it to an AI model. See
+  [Token count](#-token-count).
 - **📋 One-click copy** — copy the entire merged content to the clipboard.
 - **🔒 Workspace isolation** — each workspace folder gets its own item
   list; the preview follows the active workspace as you switch between
@@ -92,6 +95,20 @@ Items) lists every folder with tracked items. The active workspace is
 shown first with a `· active` marker. Click a workspace to switch to
 it; hit `🗑` to clear only that workspace. A workspace disappears from
 this list once it has no tracked items left.
+
+### 🔢 Token count
+
+While items are tracked, the status bar shows an estimate such as
+`~12.3k tokens` for the active workspace's merged output (tree and
+headers included). Hover for the exact estimate and character count, or
+click to open the preview. **Copy Merged Content** reports it too.
+
+The count is computed offline with OpenAI's `o200k_base` encoding, so
+nothing leaves your machine. Other models (Claude, Gemini, …) tokenize
+differently — treat the number as an approximation. It covers only the
+merged content, not your prompt or the model's reply.
+
+Turn it off with `code-merge.showTokenCount`.
 
 ### Managing ignore rules
 
@@ -208,6 +225,7 @@ All shortcuts can be rebound from **Keyboard Shortcuts** (`Ctrl+K Ctrl+S`).
 | `code-merge.ignore.useGitignore` | `boolean` | `false` | Also honor the workspace `.gitignore` file. |
 | `code-merge.maxFileSizeMB` | `number` | `5` | Maximum size (in MB) for a file or selection to be merged. |
 | `code-merge.autoOpenPreview` | `boolean` | `true` | Automatically open the merged preview when items are added, if it isn't already open. |
+| `code-merge.showTokenCount` | `boolean` | `true` | Show the estimated token count of the merged output in the status bar. |
 | `code-merge.maxPreviewSizeChars` | `number` | `1000000` | Maximum total size (characters) of the merged output. If live edits push the content past this limit, the preview closes automatically to keep the editor responsive. It can be reopened manually. |
 
 ---
@@ -235,5 +253,5 @@ All shortcuts can be rebound from **Keyboard Shortcuts** (`Ctrl+K Ctrl+S`).
 ## 📋 Requirements
 
 - VS Code **1.85.0** or newer.
-- The extension bundles the `ignore` npm package; no user-installed
+- The extension bundles the `ignore` and `gpt-tokenizer` npm packages; no user-installed
   dependencies are required.

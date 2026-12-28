@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { MergeStore } from '../core/MergeStore';
 import { renderMerged } from '../renderers';
+import { estimateTokens, formatTokens } from '../core/tokens';
 
 export function copyAllCommand(store: MergeStore): vscode.Disposable {
   return vscode.commands.registerCommand('code-merge.copyAll', async () => {
@@ -31,7 +32,7 @@ export function copyAllCommand(store: MergeStore): vscode.Disposable {
     }
 
     vscode.window.setStatusBarMessage(
-      `Code Merge: copied ${text.length.toLocaleString()} chars ✔`,
+      `Code Merge: copied ${text.length.toLocaleString()} chars (~${formatTokens(estimateTokens(text))} tokens) ✔`,
       2500
     );
   });

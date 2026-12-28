@@ -22,6 +22,7 @@ import { FileSync } from './core/FileSync';
 import { IgnoreRules } from './core/ignoreRules';
 import { clearWorkspaceCommand } from './commands/clearWorkspace';
 import { switchWorkspaceCommand } from './commands/switchWorkspace';
+import { TokenStatusBar } from './views/TokenStatusBar';
 
 export function activate(context: vscode.ExtensionContext): void {
   const output = vscode.window.createOutputChannel('Code Merge');
@@ -32,6 +33,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const workspacesTree = new WorkspacesTreeProvider(store);
   const docProvider = new MergeDocumentProvider(store);
   const fileSync = new FileSync(store, rules);
+  const tokenStatus = new TokenStatusBar(store);
 
   void rules.reload(store.getActiveWorkspace()?.uri);
 
@@ -42,6 +44,7 @@ export function activate(context: vscode.ExtensionContext): void {
     workspacesTree,
     docProvider,
     fileSync,
+    tokenStatus,
 
     // Commands
     addFolderCommand(store, rules),
@@ -74,6 +77,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.workspace.onDidChangeConfiguration(e => {
       if (e.affectsConfiguration('code-merge')) {
         void rules.reload(store.getActiveWorkspace()?.uri);
+        tokenStatus.scheduleUpdate();
       }
     }),
 
@@ -109,6 +113,7 @@ export function activate(context: vscode.ExtensionContext): void {
       // no active switch happened (e.g. folder added → preview header
       // might need to re-resolve).
       docProvider.notifyChanged();
+      tokenStatus.scheduleUpdate();
     })
   );
 }

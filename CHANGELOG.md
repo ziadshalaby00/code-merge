@@ -1,3 +1,16 @@
+## [0.9.0] — 2026-12-28
+
+### Added
+- **Token counter** — a status bar item shows the estimated token count
+  of the merged output for the active workspace and updates with live
+  sync. Clicking it opens the preview.
+- **Copy Merged Content** now reports the estimated token count.
+- New setting `code-merge.showTokenCount` (default `true`).
+- New dependency: `gpt-tokenizer` (`o200k_base`, runs offline). Counts
+  are approximate for non-OpenAI models.
+
+---
+
 ## [0.8.0] — 2026-09-24
 
 ### Added
